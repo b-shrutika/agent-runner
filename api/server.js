@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const config = require('../shared/config');
 const redis = require('../shared/redis');
+const jobsRouter = require('./routes/jobs');
 const { connectMongo } = require('../shared/db');
 
 class Server {
@@ -11,6 +12,8 @@ class Server {
 
   setup() {
     this.app.use(express.json());
+    this.app.use('/jobs', jobsRouter);
+
 
     this.app.get('/health', async (req, res) => {
       const redisReply = await redis.ping().catch(() => 'down');

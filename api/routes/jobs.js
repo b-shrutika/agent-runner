@@ -2,6 +2,8 @@ const express = require('express');
 const mongoose = require('mongoose');
 const Job = require('../../shared/models/Job');
 const Step = require('../../shared/models/Step');
+const redis = require('../../shared/redis');
+const { QUEUE_KEY } = require('../../shared/constants');
 const { STEP_TYPES, JOB_STATUS } = require('../../shared/constants');
 
 const router = express.Router();
@@ -48,6 +50,7 @@ class JobsController {
       return step;
     });
     await Step.insertMany(steps);
+    await redis.lpush(QUEUE_KEY, job._id.toString());
 
     res.status(201).json({ id: job._id, status: job.status });
   }

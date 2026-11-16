@@ -1,4 +1,5 @@
 const crypto = require('crypto');
+const config = require('../shared/config');
 const Email = require('../shared/models/Email');
 
 class StepExecutor {
@@ -10,7 +11,7 @@ class StepExecutor {
       case 'fetch_url':
         return StepExecutor.fetchUrl(payload);
       case 'send_email':
-        return StepExecutor.sendEmail(payload);
+        return StepExecutor.sendEmail(step, payload);
       case 'flaky':
         return StepExecutor.flaky(payload);
       default:
@@ -30,13 +31,26 @@ class StepExecutor {
     return { status: res.status, length: text.length };
   }
 
-  static async sendEmail(payload) {
-    await Email.create({
-      key: crypto.randomUUID(),
-      to: payload.to,
-      subject: payload.subject,
-      body: payload.body
-    });
+  static async sendEmail(step, payload) {
+    const key = config.DISABLE_IDEMPOTENCY ? crypto.randomUUID() : step.key;
+
+    try {
+      await Email.create({
+        key,
+        to: payload.to,
+        subject: payload.subject,
+        body: payload.body
+      });
+    } catch (err) {
+      if (err.code === 11000) return { sent: true, alreadySent: true };
+      throw err;
+    }
+
+    if (payload.crashAfterSend && step.attempts === 1) {
+      console.log('SIMULATED CRASH: email sent, dying before step is marked done');
+      process.exit(1);
+    }
+
     return { sent: true };
   }
 

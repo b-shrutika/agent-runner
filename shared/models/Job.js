@@ -13,7 +13,9 @@ const jobSchema = new mongoose.Schema(
     error: { type: String, default: null },
     queuedAt: { type: Date, default: null },
     leaseOwner: { type: String, default: null },
-    leaseExpiresAt: { type: Date, default: null }
+    leaseExpiresAt: { type: Date, default: null },
+    pauseRequested: { type: Boolean, default: false }
+
   },
   { timestamps: true }
 );

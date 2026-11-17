@@ -58,6 +58,19 @@ class JobRunner {
     this.heartbeat = null;
   }
 
+  async isPauseRequested(jobId) {
+    const job = await Job.findById(jobId).select('pauseRequested').lean();
+    return !!(job && job.pauseRequested);
+  }
+
+  async park(jobId, status, extra = {}) {
+    this.stopHeartbeat();
+    await Job.updateOne(
+      { _id: jobId, leaseOwner: this.workerId },
+      { status, leaseOwner: null, leaseExpiresAt: null, ...extra }
+    );
+  }
+
   async run(jobId) {
     const job = await this.claim(jobId);
     if (!job) {
@@ -73,6 +86,18 @@ class JobRunner {
 
       for (const step of steps) {
         if (this.leaseLost) return;
+
+        if (await this.isPauseRequested(jobId)) {
+          await this.park(jobId, JOB_STATUS.PAUSED, { pauseRequested: false });
+          console.log(`[${this.workerId}] job ${jobId} PAUSED before step ${step.index}`);
+          return;
+        }
+
+        if (step.type === 'approval') {
+          await this.park(jobId, JOB_STATUS.WAITING_APPROVAL);
+          console.log(`[${this.workerId}] job ${jobId} waiting for approval at step ${step.index}`);
+          return;
+        }
 
         const outcome = await this.runStep(step);
         if (outcome === 'aborted') return;

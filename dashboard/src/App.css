@@ -1,0 +1,37 @@
+.app { max-width: 1200px; margin: 0 auto; padding: 20px; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+h1 { margin: 0; }
+.demos { display: flex; gap: 8px; flex-wrap: wrap; }
+button { background: #2a2f3a; color: #e6e6e6; border: 1px solid #3a4150; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+button:hover { background: #343a48; }
+button.ok { background: #1f6f43; border-color: #1f6f43; }
+button.bad { background: #8a2b2b; border-color: #8a2b2b; }
+.banner { background: #5a1f1f; padding: 8px 12px; border-radius: 6px; margin: 12px 0; }
+.stats { display: flex; gap: 12px; margin: 16px 0; flex-wrap: wrap; }
+.stat { background: #171a21; border-radius: 8px; padding: 10px 16px; text-align: center; min-width: 90px; }
+.stat-num { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+main { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+section { background: #171a21; border-radius: 8px; padding: 14px; min-height: 300px; overflow: auto; max-height: 70vh; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; color: #8b93a3; font-weight: 500; padding: 6px; }
+td { padding: 6px; border-top: 1px solid #232733; }
+tr { cursor: pointer; }
+tr.selected, tr:hover { background: #1f2330; }
+.muted { color: #8b93a3; font-size: 13px; }
+.error { color: #ff8585; font-size: 13px; }
+.actions { display: flex; gap: 8px; margin: 10px 0; }
+.timeline { list-style: none; padding: 0; margin: 12px 0 0; }
+.step { border-left: 3px solid #3a4150; padding: 6px 10px; margin-bottom: 8px; }
+.step.done { border-color: #2fa866; }
+.step.running { border-color: #e0a526; }
+.step.failed { border-color: #d64545; }
+.step-head { display: flex; align-items: center; gap: 10px; }
+pre { margin: 4px 0 0; font-size: 12px; color: #aab2c2; white-space: pre-wrap; word-break: break-word; }
+.badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; background: #3a4150; }
+.badge.queued { background: #3b4a6b; }
+.badge.running { background: #8a6a12; }
+.badge.paused { background: #5a4a7a; }
+.badge.waiting_approval, .badge.waiting { background: #7a4a1a; }
+.badge.done { background: #1f6f43; }
+.badge.failed { background: #8a2b2b; }
+.badge.pending { background: #3a4150; }

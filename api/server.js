@@ -4,7 +4,8 @@ const config = require('../shared/config');
 const redis = require('../shared/redis');
 const { connectMongo } = require('../shared/db');
 const Email = require('../shared/models/Email');
-const jobsRouter = require('./routes/jobs');
+const jobsRouter = require('./routes/jobs');const cors = require('cors');
+
 
 class Server {
   constructor() {
@@ -12,6 +13,7 @@ class Server {
   }
 
   setup() {
+    this.app.use(cors());
     this.app.use(express.json());
 
     this.app.get('/health', async (req, res) => {

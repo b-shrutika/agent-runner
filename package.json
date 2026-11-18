@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "api" : "node api/server.js",
+    "api": "node api/server.js",
     "worker": "node worker/worker.js"
   },
   "keywords": [],
@@ -13,6 +13,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "cors": "^2.8.6",
     "dotenv": "^18.0.8",
     "express": "^4.22.3",
     "ioredis": "^6.0.0",

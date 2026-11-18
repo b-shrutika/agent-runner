@@ -13,5 +13,32 @@ services:
     ports:
       - "6379:6379"
 
+  api:
+    build: .
+    image: agent-runner:latest
+    command: node api/server.js
+    ports:
+      - "3000:3000"
+    environment:
+      MONGO_URL: mongodb://mongo:27017/agentrunner
+      REDIS_URL: redis://redis:6379
+      PORT: "3000"
+      DISABLE_IDEMPOTENCY: "false"
+    depends_on:
+      - mongo
+      - redis
+
+  worker:
+    build: .
+    image: agent-runner:latest
+    command: node worker/worker.js
+    environment:
+      MONGO_URL: mongodb://mongo:27017/agentrunner
+      REDIS_URL: redis://redis:6379
+      DISABLE_IDEMPOTENCY: "false"
+    depends_on:
+      - mongo
+      - redis
+
 volumes:
   mongo_data:

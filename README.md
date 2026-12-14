@@ -40,7 +40,7 @@ Steps run at least once and their effects happen effectively once.
 
 ## Quick start
 ```
-git clone <your-repo-url>
+git clone <https://github.com/b-shrutika/agent-runner.git>
 cd agent-runner
 docker compose up -d --build --scale worker=3
 ```

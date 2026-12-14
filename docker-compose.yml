@@ -36,6 +36,9 @@ services:
       MONGO_URL: mongodb://mongo:27017/agentrunner
       REDIS_URL: redis://redis:6379
       DISABLE_IDEMPOTENCY: "false"
+      LLM_MODE: ${LLM_MODE:-mock}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gemini-3.7-flash}
     depends_on:
       - mongo
       - redis

@@ -45,6 +45,28 @@ const DEMOS = [
         { type: 'wait', payload: { ms: 1000 } }
       ]
     }
+  },
+    {
+    label: 'AI agent job',
+    body: {
+      name: 'ai agent job',
+      steps: [
+        { type: 'fetch_url', payload: { url: 'https://example.com' } },
+        {
+          type: 'ask_llm',
+          payload: {
+            prompt: 'Return JSON with a "summary" key that summarizes this page: {{prev}}',
+            expectJson: true
+          },
+          maxAttempts: 5
+        },
+        { type: 'approval' },
+        {
+          type: 'send_email',
+          payload: { to: 'me@test.com', subject: 'Page summary', body: '{{step:1}}' }
+        }
+      ]
+    }
   }
 ];
 

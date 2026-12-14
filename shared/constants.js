@@ -13,7 +13,7 @@ module.exports = {
     DONE: 'done',
     FAILED: 'failed'
   },
-  STEP_TYPES: ['wait', 'fetch_url', 'send_email', 'flaky', 'approval'],
+  STEP_TYPES: ['wait', 'fetch_url', 'send_email', 'flaky', 'approval', 'ask_llm'],
   QUEUE_KEY: 'queue:jobs',
   LEASE_MS: 15000,
   HEARTBEAT_MS: 5000,

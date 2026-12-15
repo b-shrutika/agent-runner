@@ -52,6 +52,8 @@ Dashboard (from the `dashboard` folder): `npm install && npm run dev`
 ```
 node scripts/chaos.js 20
 ```
+<img width="612" height="136" alt="Screenshot 2026-12-15 181753" src="https://github.com/user-attachments/assets/958f4541-977c-4dd6-a478-9a9403c09ff7" />
+
 Submits 20 jobs, kills a random worker container, and checks that all 20 finish with exactly 20 emails.
 
 ## API
@@ -72,16 +74,14 @@ Step types: `wait`, `fetch_url`, `send_email`, `flaky`, `approval`, `ask_llm`.
 ```
 npm test
 ```
+<img width="589" height="238" alt="image" src="https://github.com/user-attachments/assets/39554ebd-47d7-4fe0-bd03-ba657d0532d3" />
+
 Covers retries, lease claiming and expiry, the reaper, duplicate protection, pause, and approval.
 
 ## Benchmarks
 Measured on a laptop (500 jobs, 3 steps each):
 
-| Workers | Throughput | p50 latency | p95 latency |
-|---|---|---|---|
-| 1 | X jobs/sec | X ms | X ms |
-| 3 | X jobs/sec | X ms | X ms |
-| 5 | X jobs/sec | X ms | X ms |
+<img width="359" height="218" alt="image" src="https://github.com/user-attachments/assets/24a58f36-8ec8-448f-80d3-637bc18aa799" />
 
 Crash test: 20 jobs, 1 worker killed mid-run, recovery in about X seconds, 20/20 jobs done, 20 emails sent.
 
